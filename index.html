@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TypeSense | Typing Coach with Error Analytics</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            slatebg: '#0f1117',
+            cardbg: '#161922',
+            borderdark: '#252a37',
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-slatebg text-slate-200 font-sans min-h-screen flex flex-col selection:bg-amber-500/30">
+
+  <header class="border-b border-borderdark bg-cardbg/70 backdrop-blur-md sticky top-0 z-20">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-lg bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-amber-400 font-mono font-bold text-lg">
+          ⌨
+        </div>
+        <div>
+          <h1 class="font-bold text-slate-100 tracking-tight leading-none">TypeSense</h1>
+          <p class="text-xs text-slate-400 mt-0.5">Typing Coach & Error Analytics</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-3">
+        <select id="modeSelect" class="bg-slatebg border border-borderdark text-slate-200 text-xs sm:text-sm rounded-lg px-3 py-2 focus:outline-none focus:border-amber-400 transition">
+          <option value="0">Mode: General Fluency</option>
+          <option value="1">Mode: Developer & Code</option>
+          <option value="2">Mode: Numbers & Symbols</option>
+          <option value="weak">🎯 Smart Weak-Keys Drill</option>
+        </select>
+        <button id="newPassageBtn" class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold text-xs sm:text-sm px-3.5 py-2 rounded-lg transition shadow-sm">
+          New Passage
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl w-full mx-auto px-4 sm:px-6 py-8 flex-1 space-y-8">
+
+    <section class="grid grid-cols-3 gap-3 sm:gap-4">
+      <div class="bg-cardbg border border-borderdark rounded-xl p-4 flex items-center justify-between">
+        <div>
+          <p class="text-xs uppercase tracking-wider text-slate-400 font-medium">Live Speed</p>
+          <p class="text-2xl sm:text-3xl font-mono font-bold text-slate-100 mt-1"><span id="liveWpm">0</span> <span class="text-xs font-sans font-normal text-slate-400">WPM</span></p>
+        </div>
+        <div class="w-10 h-10 rounded-lg bg-sky-500/10 text-sky-400 flex items-center justify-center text-lg">⚡</div>
+      </div>
+
+      <div class="bg-cardbg border border-borderdark rounded-xl p-4 flex items-center justify-between">
+        <div>
+          <p class="text-xs uppercase tracking-wider text-slate-400 font-medium">Accuracy</p>
+          <p class="text-2xl sm:text-3xl font-mono font-bold text-emerald-400 mt-1"><span id="liveAcc">100</span><span class="text-sm">%</span></p>
+        </div>
+        <div class="w-10 h-10 rounded-lg bg-emerald-500/10 text-emerald-400 flex items-center justify-center text-lg">🎯</div>
+      </div>
+
+      <div class="bg-cardbg border border-borderdark rounded-xl p-4 flex items-center justify-between">
+        <div>
+          <p class="text-xs uppercase tracking-wider text-slate-400 font-medium">Clean Streak</p>
+          <p class="text-2xl sm:text-3xl font-mono font-bold text-amber-400 mt-1"><span id="liveStreak">0</span> <span class="text-xs font-sans font-normal text-slate-400">chars</span></p>
+        </div>
+        <div class="w-10 h-10 rounded-lg bg-amber-500/10 text-amber-400 flex items-center justify-center text-lg">🔥</div>
+      </div>
+    </section>
+
+    <section class="relative">
+      <div id="typingArena" tabindex="0" class="bg-cardbg border-2 border-borderdark focus:border-amber-500/70 rounded-2xl p-6 sm:p-8 font-mono text-xl sm:text-2xl leading-relaxed tracking-wide outline-none cursor-text transition-colors shadow-lg select-none"></div>
+      <div class="flex flex-wrap items-center justify-between gap-2 mt-3 text-xs text-slate-400 px-1">
+        <span id="focusHint" class="flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          Ready — start typing on your keyboard anytime
+        </span>
+        <span>Press <kbd class="px-1.5 py-0.5 bg-cardbg border border-borderdark rounded text-slate-300">Backspace</kbd> to fix typos • <kbd class="px-1.5 py-0.5 bg-cardbg border border-borderdark rounded text-slate-300">Tab</kbd> to restart</span>
+      </div>
+    </section>
+
+    <section id="summarySection" class="hidden bg-cardbg border border-amber-500/40 rounded-2xl p-6 sm:p-8 shadow-xl space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-4 border-b border-borderdark pb-4">
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-wider text-amber-400">Attempt Complete</span>
+          <h2 class="text-xl font-bold text-slate-100 mt-0.5">Session Diagnostic Summary</h2>
+        </div>
+        <div class="flex gap-2">
+          <button id="drillWeakBtn" class="bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/40 text-rose-300 text-xs sm:text-sm font-medium px-3.5 py-2 rounded-lg transition">
+            🎯 Practice Weak Keys
+          </button>
+          <button id="nextTestBtn" class="bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs sm:text-sm font-semibold px-4 py-2 rounded-lg transition">
+            Next Passage →
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div class="bg-slatebg border border-borderdark rounded-xl p-4">
+          <p class="text-xs text-slate-400">Typing Speed</p>
+          <p id="finalWpm" class="text-3xl font-mono font-bold text-sky-400 mt-1">0 WPM</p>
+        </div>
+        <div class="bg-slatebg border border-borderdark rounded-xl p-4">
+          <p class="text-xs text-slate-400">Keystroke Accuracy</p>
+          <p id="finalAcc" class="text-3xl font-mono font-bold text-emerald-400 mt-1">0%</p>
+        </div>
+        <div class="bg-slatebg border border-borderdark rounded-xl p-4">
+          <p class="text-xs text-slate-400">Longest Mistake-Free Stretch</p>
+          <p id="finalStreak" class="text-3xl font-mono font-bold text-amber-400 mt-1">0 chars</p>
+        </div>
+      </div>
+
+      <div class="bg-slatebg border border-borderdark rounded-xl p-4">
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="text-sm font-semibold text-slate-200">Most Mistyped Letters (This Attempt)</h3>
+          <span class="text-xs text-slate-400">Sorted by miss frequency</span>
+        </div>
+        <div id="sessionErrorBadges" class="flex flex-wrap gap-2"></div>
+      </div>
+    </section>
+
+    <section class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+      <div class="lg:col-span-2 bg-cardbg border border-borderdark rounded-2xl p-6">
+        <div class="flex items-center justify-between mb-4">
+          <div>
+            <h2 class="text-base font-bold text-slate-100">Speed & Accuracy Progression</h2>
+            <p class="text-xs text-slate-400">Tracked automatically across your stored attempts</p>
+          </div>
+          <button id="clearDataBtn" class="text-xs text-rose-400 hover:text-rose-300 border border-rose-500/30 hover:bg-rose-500/10 px-2.5 py-1.5 rounded-lg transition">
+            Reset History
+          </button>
+        </div>
+        <div class="h-56 w-full">
+          <canvas id="progressChart"></canvas>
+        </div>
+      </div>
+
+      <div class="bg-cardbg border border-borderdark rounded-2xl p-6 flex flex-col justify-between">
+        <div>
+          <h2 class="text-base font-bold text-slate-100">All-Time Weak Keys</h2>
+          <p class="text-xs text-slate-400 mt-0.5">Cumulative errors across all sessions</p>
+          <div id="allTimeErrorBadges" class="flex flex-wrap gap-2 mt-4"></div>
+        </div>
+
+        <div class="mt-6 pt-4 border-t border-borderdark">
+          <p class="text-xs text-slate-400 leading-relaxed" id="coachTip">
+            Complete a passage to receive personalized key accuracy diagnostics.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="bg-cardbg border border-borderdark rounded-2xl overflow-hidden">
+      <div class="px-6 py-4 border-b border-borderdark flex items-center justify-between">
+        <h2 class="text-base font-bold text-slate-100">Past Attempts Log</h2>
+        <span id="attemptCount" class="text-xs font-mono text-slate-400">0 attempts saved</span>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left text-sm">
+          <thead class="bg-slatebg/60 text-xs uppercase text-slate-400 border-b border-borderdark">
+            <tr>
+              <th class="px-6 py-3">Date & Mode</th>
+              <th class="px-6 py-3">Speed</th>
+              <th class="px-6 py-3">Accuracy</th>
+              <th class="px-6 py-3">Best Stretch</th>
+              <th class="px-6 py-3">Top Mistyped Keys</th>
+            </tr>
+          </thead>
+          <tbody id="historyTableBody" class="divide-y divide-borderdark text-slate-300"></tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

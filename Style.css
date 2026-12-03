@@ -1,0 +1,36 @@
+.char {
+  color: #64748b;
+  position: relative;
+  transition: color 0.06s ease;
+}
+
+.char.correct {
+  color: #34d399;
+}
+
+.char.incorrect {
+  color: #f87171;
+  background-color: rgba(248, 113, 113, 0.22);
+  border-radius: 3px;
+}
+
+.char.active {
+  color: #f8fafc;
+}
+
+.char.active::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 100%;
+  height: 3px;
+  background-color: #fbbf24;
+  border-radius: 2px;
+  animation: blink 1s infinite;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.25; }
+}
