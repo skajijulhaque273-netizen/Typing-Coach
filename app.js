@@ -1,27 +1,62 @@
-const passageSets = {
-  0: [
-    "Consistent daily practice builds strong muscle memory and helps every student type faster with fewer mistakes.",
-    "Measuring accuracy alongside raw speed reveals which specific letters slow down your natural typing rhythm.",
-    "Focused learners review their error patterns after every session to turn weak keys into reliable strengths."
-  ],
-  1: [
-    "const total = items.reduce((sum, item) => sum + item.price, 0);",
-    "function fetchUser(id) { return api.get(`/users/${id}`).then(res => res.data); }",
-    "export default async function handler(req, res) { if (req.method === 'POST') return res.status(200).json({ ok: true }); }"
-  ],
-  2: [
-    "Order #4082 shipped on 12/03/2026 at 09:45 AM with 98.5% inventory verification.",
-    "Invoice #7719 totals $1,249.50 (including 18% GST) — due within 15 business days!",
-    "Server port 8080 handled 14,320 requests/sec with 0.02% latency spikes."
-  ]
-};
+const wordBank = [
+  "about", "above", "accept", "account", "achieve", "across", "action", "active", "actual", "adapt",
+  "address", "adjust", "advance", "advice", "after", "again", "against", "ahead", "allow", "almost",
+  "alone", "along", "already", "always", "amount", "analyze", "answer", "appear", "apply", "approach",
+  "area", "around", "arrange", "arrive", "article", "artist", "aspect", "assign", "assist", "assume",
+  "attempt", "attend", "author", "average", "avoid", "balance", "basic", "become", "before", "begin",
+  "behind", "believe", "benefit", "between", "beyond", "board", "border", "branch", "bright", "bring",
+  "broad", "budget", "build", "button", "camera", "cancel", "capture", "career", "careful", "carry",
+  "center", "central", "century", "certain", "chance", "change", "channel", "chapter", "charge", "chart",
+  "check", "choice", "choose", "circle", "clean", "clear", "client", "close", "cloud", "collect",
+  "column", "combine", "comfort", "command", "common", "compare", "complete", "complex", "concept", "confirm",
+  "connect", "consider", "contact", "contain", "content", "context", "control", "convert", "correct", "create",
+  "credit", "current", "custom", "daily", "damage", "data", "decide", "default", "define", "degree",
+  "deliver", "demand", "depend", "deploy", "design", "detail", "detect", "develop", "device", "digital",
+  "direct", "discuss", "display", "distance", "divide", "document", "domain", "double", "driver", "dynamic",
+  "early", "earth", "easily", "editor", "effect", "effort", "either", "element", "enable", "energy",
+  "engine", "enhance", "enough", "ensure", "enter", "entire", "equal", "error", "escape", "event",
+  "every", "exact", "example", "execute", "expand", "expect", "expert", "explain", "explore", "export",
+  "express", "extend", "extra", "factor", "feature", "field", "figure", "filter", "final", "finish",
+  "focus", "follow", "force", "format", "forward", "frame", "fresh", "friend", "front", "function",
+  "future", "general", "global", "grade", "graph", "ground", "group", "growth", "guide", "habit",
+  "handle", "happen", "health", "heavy", "helper", "higher", "history", "honest", "human", "ideal",
+  "image", "impact", "improve", "include", "index", "input", "inside", "instant", "instead", "issue",
+  "keyboard", "knowledge", "label", "large", "later", "launch", "layer", "leader", "learn", "level",
+  "library", "light", "limit", "listen", "local", "logic", "machine", "manage", "manner", "market",
+  "master", "matter", "measure", "medium", "member", "memory", "mental", "message", "method", "middle",
+  "minute", "mistake", "mobile", "modern", "module", "moment", "monitor", "motion", "native", "nature",
+  "nearby", "network", "normal", "notice", "number", "object", "observe", "obtain", "office", "online",
+  "option", "order", "origin", "output", "overall", "package", "panel", "paper", "parent", "pattern",
+  "people", "percent", "perfect", "perform", "period", "person", "phrase", "picture", "place", "planet",
+  "player", "please", "point", "policy", "portal", "power", "practice", "prefer", "prepare", "present",
+  "press", "prevent", "primary", "print", "private", "problem", "process", "produce", "product", "profile",
+  "program", "project", "promote", "protect", "provide", "public", "purpose", "quality", "quick", "quiet",
+  "random", "range", "rapid", "rather", "reach", "reader", "ready", "reason", "receive", "recent",
+  "record", "reduce", "reflect", "region", "regular", "release", "remain", "remote", "remove", "render",
+  "repair", "repeat", "replace", "report", "request", "require", "research", "resolve", "result", "return",
+  "review", "rhythm", "right", "route", "runner", "safety", "sample", "scale", "scheme", "school",
+  "science", "screen", "script", "search", "season", "second", "section", "secure", "select", "sense",
+  "series", "server", "session", "settle", "shadow", "shape", "share", "shield", "shift", "signal",
+  "silent", "silver", "simple", "single", "skill", "smart", "smooth", "social", "software", "solid",
+  "solution", "source", "space", "speaker", "special", "speed", "spread", "spring", "square", "stable",
+  "stage", "standard", "start", "state", "static", "status", "steady", "storage", "stream", "street",
+  "strength", "stretch", "string", "strong", "student", "studio", "study", "style", "subject", "submit",
+  "success", "suggest", "summary", "summer", "support", "surface", "switch", "symbol", "syntax", "system",
+  "table", "target", "teacher", "theory", "thread", "through", "ticket", "timing", "title", "today",
+  "together", "topic", "total", "track", "traffic", "train", "travel", "trend", "trigger", "trust",
+  "typing", "unique", "unit", "unless", "update", "upload", "useful", "user", "utility", "valid",
+  "value", "vector", "verify", "version", "video", "view", "virtual", "vision", "visual", "voice",
+  "volume", "weather", "website", "weekly", "weight", "window", "winner", "winter", "within", "without",
+  "worker", "world", "writer", "yellow", "young"
+];
 
-const practiceVocabulary = [
-  "practice", "student", "memory", "faster", "mistake", "keyboard", "accuracy",
-  "project", "function", "variable", "software", "develop", "quality", "measure",
-  "improve", "progress", "pattern", "rhythm", "focused", "analyze", "summary",
-  "example", "through", "between", "problem", "system", "control", "network",
-  "feature", "display", "storage", "metrics", "stretch", "correct", "session"
+const codeTemplates = [
+  "const total = items.reduce((sum, item) => sum + item.price, 0);",
+  "function fetchUser(id) { return api.get(`/users/${id}`).then(res => res.data); }",
+  "if (score >= 90 && errors === 0) { status = 'perfect'; }",
+  "const activeUsers = users.filter(u => u.active).map(u => u.name);",
+  "export async function loadData(url) { const res = await fetch(url); return res.json(); }",
+  "const sorted = Object.entries(errorMap).sort((a, b) => b[1] - a[1]);"
 ];
 
 const STORAGE_KEY = "typesense_history_v1";
@@ -57,17 +92,14 @@ let sessionErrors = {};
 let isCompleted = false;
 let chartInstance = null;
 
+function randomItem(arr) {
+  return arr[Math.floor(Math.random() * arr.length)];
+}
+
 function loadHistory() {
   const raw = localStorage.getItem(STORAGE_KEY);
   if (raw) return JSON.parse(raw);
-
-  const seed = [
-    { date: "Session 1", mode: "General", wpm: 38, accuracy: 91.5, longestStreak: 24, errors: { e: 3, r: 2, t: 2 } },
-    { date: "Session 2", mode: "General", wpm: 44, accuracy: 94.0, longestStreak: 36, errors: { e: 2, n: 2, s: 1 } },
-    { date: "Session 3", mode: "Code", wpm: 49, accuracy: 95.8, longestStreak: 48, errors: { r: 2, i: 1 } }
-  ];
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(seed));
-  return seed;
+  return [];
 }
 
 function saveAttempt(entry) {
@@ -87,27 +119,51 @@ function getCumulativeErrors() {
   return combined;
 }
 
-function buildWeakKeyPassage() {
-  const cumulative = getCumulativeErrors();
-  const topLetters = Object.entries(cumulative)
-    .sort((a, b) => b[1] - a[1])
-    .map(([ch]) => ch.toLowerCase())
-    .filter(ch => /[a-z]/.test(ch))
-    .slice(0, 3);
-
-  if (topLetters.length === 0) {
-    return passageSets[0][0];
+function generatePassage(mode) {
+  if (mode === "1") {
+    return `${randomItem(codeTemplates)} ${randomItem(codeTemplates)}`;
   }
 
-  const targetedWords = practiceVocabulary.filter(w =>
-    topLetters.some(letter => w.includes(letter))
-  );
-  const pool = targetedWords.length >= 4 ? targetedWords : practiceVocabulary;
-  const selected = [];
-  for (let i = 0; i < 14; i++) {
-    selected.push(pool[Math.floor(Math.random() * pool.length)]);
+  if (mode === "2") {
+    const items = [];
+    for (let i = 0; i < 30; i++) {
+      if (i % 3 === 0) {
+        const num = Math.floor(Math.random() * 900) + 100;
+        const sym = randomItem(["#", "$", "%", "@", "&", "!"]);
+        items.push(`${sym}${num}`);
+      } else {
+        items.push(randomItem(wordBank));
+      }
+    }
+    return items.join(" ");
   }
-  return selected.join(" ");
+
+  let pool = wordBank;
+  if (mode === "weak") {
+    const cumulative = getCumulativeErrors();
+    const topLetters = Object.entries(cumulative)
+      .sort((a, b) => b[1] - a[1])
+      .map(([ch]) => ch.toLowerCase())
+      .filter(ch => /[a-z]/.test(ch))
+      .slice(0, 3);
+
+    if (topLetters.length > 0) {
+      const targeted = wordBank.filter(w => topLetters.some(l => w.includes(l)));
+      if (targeted.length > 5) pool = targeted;
+    }
+  }
+
+  const chosen = [];
+  let prev = "";
+  for (let i = 0; i < 35; i++) {
+    let word = randomItem(pool);
+    while (word === prev && pool.length > 1) {
+      word = randomItem(pool);
+    }
+    chosen.push(word);
+    prev = word;
+  }
+  return chosen.join(" ");
 }
 
 function formatKeyLabel(ch) {
@@ -133,18 +189,7 @@ function renderErrorBadges(container, errorObj, emptyMessage) {
 
 function initSession() {
   clearInterval(timerInterval);
-  const mode = modeSelect.value;
-
-  if (mode === "weak") {
-    currentPassage = buildWeakKeyPassage();
-  } else {
-    const list = passageSets[mode];
-    let next = list[Math.floor(Math.random() * list.length)];
-    if (next === currentPassage && list.length > 1) {
-      next = list[(list.indexOf(next) + 1) % list.length];
-    }
-    currentPassage = next;
-  }
+  currentPassage = generatePassage(modeSelect.value);
 
   currentIndex = 0;
   startTime = null;
